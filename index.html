@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abraham | Cyber Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: monospace;
+    background: black;
+    color: #00ffcc;
+    overflow: hidden;
+}
+
+/* Fondo tipo matrix */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Contenido */
+.container {
+    text-align: center;
+    margin-top: 100px;
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    font-size: 40px;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    margin: 10px 0;
+    opacity: 0.8;
+}
+
+/* Caja principal */
+.card {
+    background: rgba(0,0,0,0.7);
+    border: 1px solid #00ffcc;
+    padding: 25px;
+    border-radius: 15px;
+    width: 320px;
+    margin: 30px auto;
+    box-shadow: 0 0 20px #00ffcc;
+}
+
+/* Botón */
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ffcc;
+    color: black;
+}
+
+/* Info oculta */
+.hidden {
+    display: none;
+    margin-top: 15px;
+}
+
+/* Animación */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+    <h1>ABRAHAM</h1>
+    <div class="subtitle">Cybersecurity & Programming</div>
+
+    <div class="card">
+        <p>
+            Estricto, reservado y analítico.  
+            +3 años de experiencia en programación y ciberseguridad.  
+            Enfocado en sistemas, lógica y control total.
+        </p>
+
+        <button onclick="mostrar()">Ver más</button>
+
+        <div class="hidden" id="info">
+            <p>💻 Programación avanzada</p>
+            <p>🔐 Seguridad informática</p>
+            <p>🧠 Análisis de sistemas</p>
+            <p>⚡ Resolución de problemas</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Botón mostrar info
+function mostrar() {
+    let info = document.getElementById("info");
+    info.classList.toggle("hidden");
+}
+
+// Efecto matrix
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letras = "01";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for(let x = 0; x < columns; x++)
+    drops[x] = 1;
+
+function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ffcc";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i = 0; i < drops.length; i++) {
+        const text = letras.charAt(Math.floor(Math.random()*letras.length));
+        ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975)
+            drops[i] = 0;
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 33);
+</script>
+
+</body>
+</html>
